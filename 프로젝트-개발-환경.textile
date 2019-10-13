@@ -1,0 +1,59 @@
+덕후존 (Vue) 개발환경 설정 방법
+
+Debian 계열 (Ubuntu 포함) 리눅스 서버 기준으로 작성하였음.
+
+//노드js와 npm, mysql 서버 설치
+sudo apt-get install nodejs
+sudo apt-get install npm
+sudo apt-get install mysql
+
+//백엔드 서버 설치 (express)
+sudo npm install express-generator -g
+sudo npm install express -g
+sudo npm install ejs -g
+
+//백엔드 서버 애플리케이션 생성
+express -e backend
+cd backend
+npm install
+
+//노드 버전 관리기 설치
+sudo npm install n -g
+sudo n stable	//가장 최신 안정버전 설치
+sudo npm install npm -g 	//npm도 그에 맞춰 업그레이드
+
+//프론트엔드 프레임워크 설치
+sudo npm install @vue/cli -g
+
+//프론트엔드 애플리케이션 생성
+sudo vue create frontend
+cd frontend
+npm run serve
+
+//백엔드 express 플러그인 설치
+sudo npm install mysql --save
+sudo npm install body-parser --save
+sudo npm install session-parser --save
+
+//프론트엔드 vue 플러그인 설치
+(안되면)
+sudo npm install axios
+sudo npm install vuetify
+sudo npm install vue-router
+(되면 아래 바로하면 됨)
+vue add axios
+vue add vuetify
+vue add vue-router
+
+
+
+이제 express / Vue 소스 코드를 넣으면 됩니다.
+
+위 개발환경 설정 후 소스 코드 삽입해야 할 위치
+express의 경우
+backend 폴더 내 routes, public 폴더 내용물 교체
+backend 폴더 내 app.js 파일 교체
+
+Vue.js의 경우
+frontend 폴더 내 src, public 폴더 내용물 교체
+frontend 폴더 내 vue.config.js 파일 추가
