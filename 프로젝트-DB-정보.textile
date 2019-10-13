@@ -1,0 +1,33 @@
+현재 프로젝트에서 사용하는 DB 정보
+데이터베이스 이름 >>
+dkzone
+
+테이블 목록 >>
+member
+
+테이블 내용 (member) >>
+(컬럼명 - 자료형 - 옵션 - 설명)
+* id - varchar(20) - Primary Key, Not Null, Unique - 회원 아이디
+* pw - varchar(20) - Not Null - 회원 비밀번호
+* name - varchar(20) - Not Null - 회원 실명
+* nick - varchar(20) - Not Null - 회원 닉네임
+* email - varchar(50) - Not Null - 회원 이메일 주소
+* phone - varchar(12) - Not Null - 회원 전화번호
+* photo - varchar(100) - 없음 - 회원 프로필 사진 경로 (상대 경로, 사진파일은 서버에 저장)
+* bio - varchar(200) - 없음 - 회원 자기소개
+
+<pre><code>//생성을 위한 쿼리 (Debian 계열 Linux 서버에 설치되는 MySQL 기준):
+CREATE TABLE member (
+id VARCHAR(20) NOT NULL,
+pw VARCHAR(20) NOT NULL,
+name VARCHAR(20) NOT NULL,
+nick VARCHAR(20) NOT NULL,
+email VARCHAR(50) NOT NULL,
+phone VARCHAR(12) NOT NULL,
+photo VARCHAR(100),
+bio VARCHAR(200),
+PRIMARY KEY(id));
+ALTER TABLE member CONVERT TO CHARSET utf8;
+ALTER TABLE member MODIFY COLUMN id UNIQUE;</code></pre>
+
+테이블 내용() >>
