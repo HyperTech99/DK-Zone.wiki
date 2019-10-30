@@ -2,6 +2,13 @@
 데이터베이스 이름 >>
 dkzone
 
+nodejs 연동 사용자 이름 >>
+id: dkzone
+pw: dkzone
+<pre><code>//사용자 생성을 위한 쿼리 (Debian 계열 Linux 서버에 설치되는 MySQL 기준):
+CREATE USER 'dkzone'@'%' identified by 'dkzone';
+GRANT ALL PRIVILEGES ON dkzone.* TO 'dkzone'@'%'</code></pre>
+
 테이블 목록 >>
 member
 
