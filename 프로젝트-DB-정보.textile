@@ -11,6 +11,7 @@ GRANT ALL PRIVILEGES ON dkzone.* TO 'dkzone'@'%'</code></pre>
 
 테이블 목록 >>
 member
+friend
 
 테이블 내용 (member) >>
 (컬럼명 - 자료형 - 옵션 - 설명)
@@ -23,18 +24,42 @@ member
 * photo - varchar(100) - 없음 - 회원 프로필 사진 경로 (상대 경로, 사진파일은 서버에 저장)
 * bio - varchar(200) - 없음 - 회원 자기소개
 
+테이블 내용 (friend) >>
+(컬럼명 - 자료형 - 옵션 - 설명)
+* my_id - varchar(20) - Not Null - 본인 아이디
+* friend_nick - varchar(20) - Not Null - 친구 닉네임
+* friend_photo - varchar(100) - 없음 - 친구 프로필 사진 경로 (상대 경로, 사진파일은 서버에 저장)
+* friend_bio - varchar(200) - 없음 - 친구 자기소개
+
 <pre><code>//생성을 위한 쿼리 (Debian 계열 Linux 서버에 설치되는 MySQL 기준):
-CREATE TABLE member (
-id VARCHAR(20) NOT NULL,
-pw VARCHAR(20) NOT NULL,
-name VARCHAR(20) NOT NULL,
-nick VARCHAR(20) NOT NULL,
-email VARCHAR(50) NOT NULL,
-phone VARCHAR(12) NOT NULL,
-photo VARCHAR(100),
-bio VARCHAR(200),
-PRIMARY KEY(id));
-ALTER TABLE member CONVERT TO CHARSET utf8;
-ALTER TABLE member MODIFY COLUMN id UNIQUE;</code></pre>
+CREATE TABLE `member` (
+  `id` varchar(20) NOT NULL,
+  `pw` varchar(20) NOT NULL,
+  `name` varchar(20) NOT NULL,
+  `nick` varchar(20) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `phone` varchar(12) NOT NULL,
+  `photo` varchar(100),
+  `bio` varchar(200),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `id` (`id`),
+  KEY `nick_index` (`nick`),
+  KEY `photo_index` (`photo`),
+  KEY `bio_index` (`bio`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
+
+CREATE TABLE `friend` (
+  `my_id` varchar(20) NOT NULL,
+  `friend_nick` varchar(20) NOT NULL,
+  `friend_photo` varchar(100),
+  `friend_bio` varchar(200),
+  KEY `friend_nick` (`friend_nick`),
+  KEY `friend_photo` (`friend_photo`),
+  KEY `friend_bio` (`friend_bio`),
+  FOREIGN KEY (`friend_nick`) REFERENCES `member` (`nick`) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (`friend_photo`) REFERENCES `member` (`photo`) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (`friend_bio`) REFERENCES `member` (`bio`) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8
+</code></pre>
 
 테이블 내용() >>
