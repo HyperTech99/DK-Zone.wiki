@@ -9,9 +9,10 @@ pw: dkzone
 CREATE USER 'dkzone'@'%' identified by 'dkzone';
 GRANT ALL PRIVILEGES ON dkzone.* TO 'dkzone'@'%'</code></pre>
 
-테이블 목록 >>
+테이블 목록 (모든 테이블의 인코딩은 UTF-8 입니다)>>
 member
 friend
+message
 
 테이블 내용 (member) >>
 (컬럼명 - 자료형 - 옵션 - 설명)
@@ -30,6 +31,15 @@ friend
 * friend_nick - varchar(20) - Not Null - 친구 닉네임
 * friend_photo - varchar(100) - 없음 - 친구 프로필 사진 경로 (상대 경로, 사진파일은 서버에 저장)
 * friend_bio - varchar(200) - 없음 - 친구 자기소개
+
+테이블 내용 (message) >>
+(컬럼명 - 자료형 - 옵션 - 설명)
+* msg_num - int - Primary Key, Auto_Increment - 쪽지 고유번호
+* res_id - varchar(20) - Not Null - 수신자 아이디
+* msg_id - varchar(20) - Not Null - 발신자 아이디
+* msg_nick varchar(20) - Not Null - 발신자 닉네임
+* msg_time - datetime - Default current_timestamp - 발신날짜 및 시간
+* msg_text - varchar(1000) - 없음 - 쪽지 내용
 
 <pre><code>//생성을 위한 쿼리 (Debian 계열 Linux 서버에 설치되는 MySQL 기준):
 CREATE TABLE `member` (
@@ -60,6 +70,20 @@ CREATE TABLE `friend` (
   FOREIGN KEY (`friend_photo`) REFERENCES `member` (`photo`) ON DELETE CASCADE ON UPDATE CASCADE,
   FOREIGN KEY (`friend_bio`) REFERENCES `member` (`bio`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8
-</code></pre>
 
-테이블 내용() >>
+CREATE TABLE message (
+  msg_num int AUTO_INCREMENT,
+  res_id varchar(20) NOT NULL,
+  msg_id varchar(20) NOT NULL,
+  msg_nick varchar(20) NOT NULL,
+  msg_time datetime DEFAULT current_timestamp,
+  msg_text varchar(1000),
+  PRIMARY KEY(msg_num),
+  KEY `res_id` (`res_id`),
+  KEY `msg_id` (`msg_id`),
+  KEY `msg_nick` (`msg_nick`),
+  FOREIGN KEY (res_id) REFERENCES member (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (msg_id) REFERENCES member (id) ON DELETE CASCADE ON UPDATE CASCADE,
+  FOREIGN KEY (msg_nick) REFERENCES member (nick) ON DELETE CASCADE ON UPDATE CASCADE
+) DEFAULT CHARSET=utf8
+</code></pre>
