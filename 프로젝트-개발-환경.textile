@@ -34,6 +34,8 @@ npm run serve
 sudo npm install mysql --save
 sudo npm install body-parser --save
 sudo npm install session-parser --save
+sudo npm install multer --save
+sudo npm install fs-extra --save
 
 //프론트엔드 vue 플러그인 설치
 (안되면)
