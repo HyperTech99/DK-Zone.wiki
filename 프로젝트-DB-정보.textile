@@ -13,6 +13,7 @@ GRANT ALL PRIVILEGES ON dkzone.* TO 'dkzone'@'%'</code></pre>
 member
 friend
 message
+feed
 
 테이블 내용 (member) >>
 (컬럼명 - 자료형 - 옵션 - 설명)
@@ -40,6 +41,18 @@ message
 * msg_nick varchar(20) - Not Null - 발신자 닉네임
 * msg_time - datetime - Default current_timestamp - 발신날짜 및 시간
 * msg_text - varchar(1000) - 없음 - 쪽지 내용
+
+테이블 내용 (feed) >>
+(컬럼명 - 자료형 - 옵션 - 설명)
+* feed_num - int - Primary Key, AUTO_INCREMENT - 회원 아이디
+* feed_file - varchar(200) - 없음 - 회원 비밀번호
+* feed_type - int - Not Null - 회원 실명
+* feed_title - varchar(50) - Not Null - 회원 닉네임
+* feed_text - varchar(5000) - Not Null - 회원 이메일 주소
+* feed_tag1 - varchar(100) - 없음 - 태그1
+* feed_tag1 - varchar(100) - 없음 - 태그1
+* feed_nick - varchar(20) - NOT NULL - 작성자 닉네임
+* feed_time - datetime - DEFAULT current_timestamp - 작성시각
 
 <pre><code>//생성을 위한 쿼리 (Debian 계열 Linux 서버에 설치되는 MySQL 기준):
 CREATE TABLE `member` (
@@ -86,4 +99,22 @@ CREATE TABLE message (
   FOREIGN KEY (msg_id) REFERENCES member (id) ON DELETE CASCADE ON UPDATE CASCADE,
   FOREIGN KEY (msg_nick) REFERENCES member (nick) ON DELETE CASCADE ON UPDATE CASCADE
 ) DEFAULT CHARSET=utf8
+
+CREATE TABLE feed (
+  feed_num int AUTO_INCREMENT,
+  feed_file varchar(200),
+  feed_type int NOT NULL,
+  feed_title varchar(50) NOT NULL,
+  feed_text varchar(5000) NOT NULL,
+  feed_tag1 varchar(100),
+  feed_tag2 varchar(100),
+  feed_tag3 varchar(100),
+  feed_tag4 varchar(100),
+  feed_tag5 varchar(100),
+  feed_nick varchar(20) NOT NULL,
+  feed_time datetime DEFAULT current_timestamp,
+  PRIMARY KEY(feed_num),
+  KEY `feed_nick` (`feed_nick`),
+  FOREIGN KEY (feed_nick) REFERENCES member (nick) ON DELETE CASCADE ON UPDATE CASCADE)
+ DEFAULT CHARSET=utf8
 </code></pre>
